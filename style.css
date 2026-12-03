@@ -44,3 +44,7 @@ header,main,footer{min-width:0}h1,h2,h3,.eyebrow{overflow-wrap:anywhere}.card-li
 
 /* Public programme sources sit below their descriptions. */
 .education-row p > .text-link{display:table;margin-top:10px}
+
+.project-photos{margin:0 8% 65px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.project-photos figure{margin:0;align-self:start}.project-photos figure:first-child{grid-column:1/-1}.project-photos img{width:100%;height:auto}.project-photos button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.project-photos figcaption{font-size:12px;color:var(--muted);margin-top:10px}@media(max-width:700px){.project-photos{margin:0 6% 40px;grid-template-columns:1fr;gap:25px}}
+
+.project-photos.live-frames figure:first-child{grid-column:auto}
