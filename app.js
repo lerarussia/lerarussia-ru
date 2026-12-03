@@ -9,4 +9,15 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
 const lightbox=document.querySelector('#lightbox');let opener;
 document.querySelectorAll('.art-expand').forEach(button=>button.addEventListener('click',()=>{opener=button;const img=button.querySelector('img');lightbox.querySelector('img').src=img.src;lightbox.querySelector('img').alt=img.alt;lightbox.querySelector('p').textContent=button.dataset.caption;lightbox.showModal()}));
 lightbox?.querySelector('.close-lightbox').addEventListener('click',()=>lightbox.close());lightbox?.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});lightbox?.addEventListener('close',()=>opener?.focus());
-document.querySelectorAll('video').forEach(video=>video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})));
+const regularVideos=[...document.querySelectorAll('video:not([data-loop-preview])')];
+regularVideos.forEach(video=>video.addEventListener('play',()=>regularVideos.forEach(other=>{if(other!==video)other.pause()})));
+const loopPreviews=[...document.querySelectorAll('[data-loop-preview]')];
+const reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
+if('IntersectionObserver' in window){
+ const previewObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+  if(isIntersecting&&!reducedMotion.matches){target.muted=true;target.play().catch(()=>{})}
+  else target.pause();
+ }),{threshold:.25});
+ loopPreviews.forEach(video=>previewObserver.observe(video));
+}
+reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)loopPreviews.forEach(video=>video.pause())});
