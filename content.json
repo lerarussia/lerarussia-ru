@@ -181,13 +181,6 @@
     ],
     [
       "2026",
-      "BURO.",
-      "В Культурном центре ЗИЛ открылась выставка цифрового искусства «Окно в память»",
-      "Публикация о выставке · 6 ноября",
-      "https://www.buro247.ru/amp/news/culture/06-nov-2026-zil-centr-exhibition.html"
-    ],
-    [
-      "2026",
       "Сноб",
       "5 работ художницы Валерии Титовой в проекте «АртАкт»",
       "Художественный спецпроект",
@@ -236,6 +229,27 @@
       "https://vesti-magadan.ru/obshhestvo/art-rezidencziya-sovremennogo-iskusstva-sopka-zarabotala-v-kvcz-rynda"
     ],
     [
+      "2026",
+      "Радио Культура",
+      "Интервью о выставке «У реки два берега» в Суздале",
+      "Радиоинтервью",
+      "https://smotrim.ru/audio/5003286"
+    ],
+    [
+      "2026",
+      "Сноб",
+      "Березовый промт",
+      "Статья о выставке «У реки два берега»",
+      "https://snob.ru/profile/413802/blog/3114601/"
+    ],
+    [
+      "2026",
+      "Российская газета",
+      "Березовый промпт. Художники рассуждают, сможет ли ИИ заменить творца",
+      "Статья",
+      "https://rg.ru/2026/03/28/reg-cfo/v-suzdale-otkrylas-vystavka-u-reki-dva-berega-o-vzaimodejstvii-cheloveka-s-ii.html"
+    ],
+    [
       "2024",
       "НИУ ВШЭ",
       "Нейросети — это не больно, они не разрушат вашу жизнь",
@@ -251,10 +265,24 @@
     ],
     [
       "2023",
-      "Сириус",
-      "Что такое нейроискусство? Сможет ли нейросеть заменить художника?",
+      "Инде",
+      "Валерия Титова — об изменениях в цифровом искусстве, сотне промптов для одной картины и своём обычном рабочем дне",
       "Интервью",
-      "https://siriusmag.ru/articles/1059-cto-takoe-nejroiskusstvo-smozet-li-nejroset-zamenit-hudoznika/"
+      "https://inde.io/article/78039-neyrohudozhnitsa-valeriya-titova-ob-izmeneniyah-v-tsifrovom-iskusstve-sotne-promptov-dlya-odnoy-kartiny-i-svoem-obychnom-rabochem-dne"
+    ],
+    [
+      "2023",
+      "Казанские ведомости",
+      "Фестиваль «НУР»: почему у сгенерированных нейросетями картин «нет души» и когда нас завоюет ИИ",
+      "Репортаж",
+      "https://kazved.ru/news/festival-mediaiskusstva-nur-kak-luc-sveta-i-ne-tolko-v-kazanskoi-noci-5866965"
+    ],
+    [
+      "",
+      "Flacon / Золотое Яблоко",
+      "Материал о промптах и искусстве с Валерией Титовой",
+      "Публикация",
+      "https://goldapple.ru/amp/flacon/article/redaktor-ves-v-serdechkakh-kak-napisat-prompt-dlya-neyroseti"
     ]
   ]
 }
