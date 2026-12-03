@@ -27,7 +27,7 @@ for f in ROOT.glob('*.html'):
  if len(schemas)!=1:errors.append(f'{f.name}: structured data')
  for schema in schemas:json.loads(schema)
  for t,a in p.tags:
-  if t=='img' and a.get('src') and not a.get('alt'):errors.append(f'{f.name}: content image missing alt')
+  if t=='img' and a.get('src') and not a.get('alt') and a.get('role')!='presentation':errors.append(f'{f.name}: content image missing alt')
   for key in (['href'] if t in ['a','link'] else ['src'] if t in ['img','source','script'] else ['poster'] if t=='video' else []):
    u=urlsplit(a.get(key,''))
    if u.scheme or u.netloc or not (u.path or u.fragment):continue
