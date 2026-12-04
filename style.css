@@ -53,3 +53,9 @@ header,main,footer{min-width:0}h1,h2,h3,.eyebrow{overflow-wrap:anywhere}.card-li
 .project-clips{margin:0 8% 65px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.project-clips figure{margin:0;min-width:0}.project-clips video{display:block;width:100%;height:auto;background:#20251f}.project-clips .clips-source{grid-column:1/-1;font-size:14px}.project-clips .text-link{font-size:inherit}@media(max-width:700px){.project-clips{margin:0 6% 40px;grid-template-columns:1fr}.project-clips figure{width:100%;max-width:360px;justify-self:center}}
 
 .process-video{margin:0 0 24px;max-width:400px}.process-video video{display:block;width:100%;height:auto;background:#20251f}
+
+/* Keep the close button and its keyboard focus ring above the artwork. */
+#lightbox{padding:16px 20px 20px;max-height:95vh;max-height:95dvh}
+#lightbox .close-lightbox{position:static;display:block;margin:0 0 16px auto;min-height:44px;padding:8px 12px}
+#lightbox .close-lightbox:focus-visible{outline-offset:3px}
+#lightbox img{max-height:calc(95vh - 160px);max-height:calc(95dvh - 160px)}

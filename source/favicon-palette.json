@@ -1,0 +1,14 @@
+{
+  "background": "#221c26",
+  "letter_v": "#d292c1",
+  "letter_t": "#b9c467",
+  "references": [
+    "assets/psyche-crown.jpg",
+    "assets/psyche-lace.jpg",
+    "assets/psyche-forest.jpg",
+    "assets/psyche-figure.jpg"
+  ],
+  "rationale": "Розово-лиловый ажур и жёлто-зелёные акценты серии Психея на почти чёрном фоне.",
+  "outline_font": "Georgia Bold",
+  "regenerate": "swift -module-cache-path /tmp/valeria-swift-cache valeria-site/work/create_favicon.swift valeria-site/prototype"
+}
