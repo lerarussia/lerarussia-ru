@@ -21,3 +21,49 @@ if('IntersectionObserver' in window){
  loopPreviews.forEach(video=>previewObserver.observe(video));
 }
 reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)loopPreviews.forEach(video=>video.pause())});
+
+function initCookieNotice(notice) {
+  const dismissalKey = 'lerarussia.cookieNoticeDismissed';
+  const wasDismissed = () => {
+    try {
+      return window.localStorage.getItem(dismissalKey) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const hideIfDismissed = () => {
+    if (wasDismissed()) notice.hidden = true;
+  };
+
+  const dismiss = () => {
+    if (notice.inert) return;
+    notice.inert = true;
+    try {
+      window.localStorage.setItem(dismissalKey, '1');
+    } catch {
+      // The notice can still be closed for this page.
+    }
+
+    if (reducedMotion.matches) {
+      notice.hidden = true;
+      return;
+    }
+    const finish = () => { notice.hidden = true; };
+    notice.addEventListener('animationend', finish, { once: true });
+    notice.classList.add('is-closing');
+    window.setTimeout(finish, 200);
+  };
+
+  notice.hidden = wasDismissed();
+  for (const button of notice.querySelectorAll('button')) {
+    button.addEventListener('click', dismiss);
+  }
+  window.addEventListener('pageshow', hideIfDismissed);
+  window.addEventListener('storage', (event) => {
+    if (event.key === dismissalKey) hideIfDismissed();
+  });
+}
+
+const cookieNotice = document.querySelector('.cookie-notice');
+if (cookieNotice) initCookieNotice(cookieNotice);

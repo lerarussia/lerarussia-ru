@@ -59,3 +59,100 @@ header,main,footer{min-width:0}h1,h2,h3,.eyebrow{overflow-wrap:anywhere}.card-li
 #lightbox .close-lightbox{position:static;display:block;margin:0 0 16px auto;min-height:44px;padding:8px 12px}
 #lightbox .close-lightbox:focus-visible{outline-offset:3px}
 #lightbox img{max-height:calc(95vh - 160px);max-height:calc(95dvh - 160px)}
+
+.skills-catalog { max-width: 860px; padding-top: 0; }
+.skills-group { margin: 56px 0; }
+.skills-group:first-child { margin-top: 0; }
+.skills-group h2 { margin-bottom: 22px; }
+.skill-entry { border-top: 1px solid var(--line); padding: 24px 0; }
+.skill-entry h3 { margin-bottom: 9px; overflow-wrap: anywhere; }
+.skill-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.skill-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 6px 12px; border: 1px solid var(--muted);
+  background: transparent; color: var(--ink); font-size: 14px; cursor: pointer;
+}
+.skill-button:hover:not(:disabled) { background: var(--sage); }
+.skill-button:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.skill-note { font-size: 14px; }
+.skill-actions ~ .skill-note:not(:empty) { margin-top: 9px; }
+.skill-fallback { margin-top: 12px; }
+.skill-fallback textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 8px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--muted);
+}
+@media (max-width: 700px) {
+  .skills-group { margin: 40px 0; }
+  .skill-entry { padding: 20px 0; }
+}
+
+.cookie-notice {
+  position: fixed;
+  z-index: 12;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  max-width: 430px;
+  margin-inline: auto;
+  padding: 14px 48px 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 22px #14201620;
+  font-size: 14px;
+  line-height: 1.45;
+  animation: cookie-notice-in 180ms ease-out both;
+}
+.cookie-notice-ok {
+  margin-top: 9px;
+  padding: 4px 11px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  background: var(--sage);
+  cursor: pointer;
+}
+.cookie-notice-close {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+.cookie-notice button:focus-visible { outline-offset: -2px; }
+.cookie-notice.is-closing { animation: cookie-notice-out 160ms ease-in both; }
+body:has(#lightbox[open], :fullscreen) .cookie-notice { visibility: hidden; }
+
+@keyframes cookie-notice-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cookie-notice-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-notice, .cookie-notice.is-closing { animation: none; }
+}
+@media (pointer: coarse) {
+  .cookie-notice-ok { min-height: 44px; }
+}
+
+.privacy-content { max-width: 760px; padding-top: 0; }
+.privacy-content section + section { margin-top: 32px; }
+.privacy-content h2 { font-size: clamp(24px, 4vw, 32px); margin-bottom: 12px; }
+.privacy-content p + p { margin-top: 12px; }
+footer .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer .footer-meta span { float: none; }
+.footer-privacy { text-decoration: underline; text-underline-offset: 3px; }
+.links-page footer { display: block; width: min(560px, 88%); margin: 0 auto; padding: 0 0 24px; }
+.links-page footer > div, .links-page footer .footer-meta span { display: none; }
+.links-page footer .footer-meta { justify-content: center; margin: 0; padding: 0; border: 0; }
+/* Leave room to scroll to the footer while the non-modal notice is visible. */
+html:has(.cookie-notice:not([hidden])) { scroll-padding-bottom: 180px; }
+body:has(.cookie-notice:not([hidden])) { padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
