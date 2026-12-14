@@ -1,0 +1,24 @@
+<!doctype html><html hidden lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>VALERIA TITOVA — ART OPERATIONS SYSTEM</title>  
+  
+</head><body style="margin:0;background:#060405"><div id="root"></div><script>(()=>{
+ function allowed(){
+  try{
+   if(window.opener){sessionStorage.removeItem('vt.access');window.opener=null;return false}
+   return sessionStorage.getItem('vt.access')==='1'
+  }catch{return false}
+ }
+ function check(){
+  if(!allowed()){location.replace('/');return false}
+  document.documentElement.hidden=false
+  return true
+ }
+ addEventListener('pagehide',()=>document.documentElement.hidden=true)
+ addEventListener('pageshow',check)
+ if(!check())return
+ for(const href of ["/vt01/assets/index-DO6JlHhg.css"]){
+  const link=document.createElement('link')
+  link.rel='stylesheet';link.href=href;document.head.append(link)
+ }
+ import("/vt01/assets/index-CZQ3Q5y5.js")
+})()
+</script></body></html>
